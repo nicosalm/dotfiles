@@ -1,13 +1,12 @@
 return {
-    'MeanderingProgrammer/render-markdown.nvim',
+    "MeanderingProgrammer/render-markdown.nvim",
     ft = { "markdown" },
-    dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' },
-    config = function()
-        require('render-markdown').setup({
-            code = {
-                style = 'normal',
-                disable_background = false,
-            }
-        })
-    end
+    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+    opts = {
+        code = {
+            style = "normal",
+            disable_background = false,
+        },
+        latex = { enabled = false },
+    },
 }

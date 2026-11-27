@@ -5,6 +5,7 @@ return {
     end,
     opts = {
         prompt = " > ",
+        logging = { log_level = "warn" },
     },
     keys = {
         {

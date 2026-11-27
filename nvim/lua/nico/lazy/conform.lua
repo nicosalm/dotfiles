@@ -1,15 +1,24 @@
+local web = { "biome", "prettierd", stop_after_first = true }
+
 return {
     "stevearc/conform.nvim",
-    lazy = false,
+    event = "BufWritePre",
+    cmd = "ConformInfo",
     opts = {
         formatters_by_ft = {
-            lua        = { "stylua" },
-            rust       = { "rustfmt" },
-            c          = { "clang-format" },
-            cpp        = { "clang-format" },
-            typescript = { "prettierd", "prettier", stop_after_first = true },
-            javascript = { "prettierd", "prettier", stop_after_first = true },
-            python     = { "ruff_format" },
+            lua             = { "stylua" },
+            rust            = { "rustfmt" },
+            c               = { "clang-format" },
+            cpp             = { "clang-format" },
+            python          = { "ruff_organize_imports", "ruff_format" },
+            javascript      = web,
+            javascriptreact = web,
+            typescript      = web,
+            typescriptreact = web,
+            css             = web,
+            json            = web,
+            jsonc           = web,
+            svelte          = { "biome" },
         },
         formatters = {
             stylua = {
@@ -18,16 +27,16 @@ return {
             ["clang-format"] = {
                 prepend_args = { "--style={IndentWidth: 4, UseTab: Never}" },
             },
+            biome = {
+                require_cwd = true,
+            },
             prettierd = {
-                prepend_args = { "--tab-width", "4" },
-            },
-            prettier = {
-                prepend_args = { "--tab-width", "4" },
+                env = { PRETTIERD_DEFAULT_CONFIG = vim.fn.stdpath("config") .. "/prettier.json" },
             },
         },
-        format_on_save = {
-            timeout_ms = 500,
-            lsp_format = "fallback",
-        },
+        format_on_save = function(bufnr)
+            if vim.api.nvim_buf_get_name(bufnr):match("%-lock%.json$") then return end
+            return { timeout_ms = 500, lsp_format = "fallback" }
+        end,
     },
 }

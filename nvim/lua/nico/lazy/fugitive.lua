@@ -1,40 +1,30 @@
-
 return {
     "tpope/vim-fugitive",
-    cmd = "Git",
-    keys = { "<leader>gs", "gu", "gh" },
+    cmd = { "Git", "G" },
+    keys = {
+        { "<leader>gs", vim.cmd.Git },
+    },
     config = function()
-        vim.keymap.set("n", "<leader>gs", vim.cmd.Git)
+        vim.keymap.set("n", "gu", function()
+            return vim.wo.diff and "<cmd>diffget //2<CR>" or "gu"
+        end, { expr = true })
+        vim.keymap.set("n", "gh", function()
+            return vim.wo.diff and "<cmd>diffget //3<CR>" or "gh"
+        end, { expr = true })
 
-        local Nico_Fugitive = vim.api.nvim_create_augroup("Nico_Fugitive", {})
-
-        local autocmd = vim.api.nvim_create_autocmd
-        autocmd("BufWinEnter", {
-            group = Nico_Fugitive,
-            pattern = "*",
-            callback = function()
-                if vim.bo.ft ~= "fugitive" then
-                    return
-                end
-
-                local bufnr = vim.api.nvim_get_current_buf()
-                local opts = {buffer = bufnr, remap = false}
+        vim.api.nvim_create_autocmd("FileType", {
+            group = vim.api.nvim_create_augroup("Nico_Fugitive", { clear = true }),
+            pattern = "fugitive",
+            callback = function(e)
+                local opts = { buffer = e.buf }
                 vim.keymap.set("n", "<leader>p", function()
-                    vim.cmd.Git('push')
+                    vim.cmd.Git("push")
                 end, opts)
-
-                -- rebase always
                 vim.keymap.set("n", "<leader>P", function()
-                    vim.cmd.Git({'pull',  '--rebase'})
+                    vim.cmd.Git({ "pull", "--rebase" })
                 end, opts)
-
-                -- NOTE: It allows me to easily set the branch i am pushing and any tracking
-                -- needed if i did not set the branch up correctly
                 vim.keymap.set("n", "<leader>t", ":Git push -u origin ", opts)
             end,
         })
-
-        vim.keymap.set("n", "gu", "<cmd>diffget //2<CR>")
-        vim.keymap.set("n", "gh", "<cmd>diffget //3<CR>")
-    end
+    end,
 }

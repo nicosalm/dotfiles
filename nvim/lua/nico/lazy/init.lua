@@ -1,23 +1,18 @@
+local colorizer_filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" }
+
 return {
 
     {
-        "blazkowolf/gruber-darker.nvim",
+        "nyoom-engineering/oxocarbon.nvim",
         lazy = false,
         priority = 1000,
-        opts = { italic = { strings = false, comments = true } },
     },
-    { "nyoom-engineering/oxocarbon.nvim", lazy = true },
 
-    { "wakatime/vim-wakatime", lazy = false },
+    { "wakatime/vim-wakatime", event = "VeryLazy" },
     {
-        "NvChad/nvim-colorizer.lua",
-        ft = { "css", "javascript", "html" },
-        config = function()
-            require("colorizer").setup({
-                filetypes = { "css", "javascript", "html" },
-                user_default_options = { mode = "background" },
-            })
-        end,
+        "catgoose/nvim-colorizer.lua",
+        ft = colorizer_filetypes,
+        opts = { filetypes = colorizer_filetypes },
     },
 
     -- ys iw " (you surround)
@@ -33,9 +28,7 @@ return {
     {
         "saecki/crates.nvim",
         tag = "stable",
-        ft = "toml",
-        config = function()
-            require("crates").setup()
-        end,
+        event = { "BufRead Cargo.toml" },
+        opts = {},
     },
 }
